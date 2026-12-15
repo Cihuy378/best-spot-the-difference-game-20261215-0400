@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Pairs — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="stamp stamp-a"></span><span class="stamp stamp-b"></span></div>
+      <div class="brand-text">
+        <h1>Postcard Pairs</h1>
+        <p id="scene-name">Bramble Lane Morning</p>
+      </div>
+    </div>
+
+    <div id="counter" role="status" aria-live="polite">
+      <span id="counter-found">0 / 7 found</span>
+      <span id="counter-remain">7 remain</span>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label id="clock-label">Time</label><strong id="clock">0:00</strong></div>
+      <div class="stat"><label>Misses</label><strong id="hearts">♥♥♥♥♥</strong></div>
+    </div>
+
+    <nav class="tools" aria-label="Game tools">
+      <button id="btn-hint" type="button" title="Hint (H)">✦ Hint <span id="hint-count">3</span></button>
+      <button id="btn-loupe" type="button" title="Magnifier (hold Shift, or toggle)" aria-pressed="false">⌕ Loupe</button>
+      <button id="btn-mode" type="button" title="Toggle timed / zen mode">Zen</button>
+      <button id="btn-pause" type="button" title="Pause (P)">❚❚</button>
+      <button id="btn-restart" type="button" title="Restart scene (R)">↻</button>
+      <button id="btn-levels" type="button" title="All postcards (L)">▦ Postcards</button>
+      <button id="btn-mute" type="button" title="Sound on/off (M)" aria-pressed="false">♪</button>
+    </nav>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-card">
+      <figcaption><span class="tag tag-a">Postcard A</span><span class="panel-note">the original</span></figcaption>
+      <div class="panel-wrap">
+        <canvas id="panel-a" width="600" height="352"></canvas>
+        <canvas id="overlay-a" class="overlay" width="600" height="352"></canvas>
+      </div>
+    </figure>
+
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+
+    <figure class="panel-card">
+      <figcaption><span class="tag tag-b">Postcard B</span><span class="panel-note">spot what changed</span></figcaption>
+      <div class="panel-wrap">
+        <canvas id="panel-b" width="600" height="352"></canvas>
+        <canvas id="overlay-b" class="overlay" width="600" height="352"></canvas>
+      </div>
+    </figure>
+
+    <div id="banner" hidden>
+      <div id="banner-card">
+        <h2 id="banner-title">Postcard complete!</h2>
+        <p id="banner-body"></p>
+        <div id="banner-stars" aria-hidden="true"></div>
+        <div class="banner-actions">
+          <button id="btn-next" type="button">Next postcard →</button>
+          <button id="btn-again" type="button">Replay</button>
+          <button id="btn-banner-levels" type="button">All postcards</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="levels" hidden>
+      <div id="levels-card">
+        <h2>Choose a postcard</h2>
+        <p class="levels-sub">Six illustrated scenes. Each pair hides more changes than the last.</p>
+        <div id="level-grid"></div>
+        <button id="btn-close-levels" type="button">Back to the hunt</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="foot">
+    <span id="message">Click a difference on either postcard.</span>
+    <span class="keys">Mouse / touch to mark · Arrow keys + Enter · <b>H</b> hint · <b>Shift</b> loupe · <b>P</b> pause · <b>R</b> restart · <b>L</b> postcards</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
